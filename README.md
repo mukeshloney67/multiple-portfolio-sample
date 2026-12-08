@@ -1,4 +1,13 @@
-# Mukesh Kumar · portfolio (v2, "Vice City after dark")
+# Mukesh Kumar · portfolio samples
+
+Two versions of the same portfolio, both live on GitHub Pages:
+
+| Version | Live site | Source |
+| --- | --- | --- |
+| v2, "Vice City after dark" | https://mukeshloney67.github.io/multiple-portfolio-sample/ | repo root |
+| v3, "Neon Night Drive" | https://mukeshloney67.github.io/multiple-portfolio-sample/v3/ | [`v3/`](v3/) |
+
+## v2, "Vice City after dark"
 
 Static HTML, CSS and JavaScript. No build step: the libraries are already copied into `assets/vendor`.
 
@@ -20,7 +29,7 @@ To publish, upload this folder to any static host (Vercel, Netlify, GitHub Pages
 | `js/sphere.js` | CSS 3D sphere of tools |
 | `js/retina.js` | Procedural retina and the five grades |
 | `assets/vendor` | three.js (trimmed bundle), GSAP + ScrollTrigger, Lenis |
-| `_backup-v1/` | The previous version, untouched |
+| `v3/` | The v3 portfolio, with its own README |
 
 Under `prefers-reduced-motion` the loader, smooth scroll and all movement are off and everything rests in its final state.
 Without WebGL the hero falls back to a CSS sunset.
