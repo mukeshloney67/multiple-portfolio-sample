@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukesh Kumar · designer, full-stack developer, computer vision</title>
+  <meta name="description" content="Mukesh Kumar designs and builds software, and is moving into computer vision. Master of Machine Learning & Computer Vision at ANU from February 2027.">
+  <meta name="theme-color" content="#0c0814">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mukesh Kumar · design, full-stack, computer vision">
+  <meta property="og:description" content="I design and build software. Now I'm teaching it to see.">
+  <meta property="og:image" content="assets/img/mukesh.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ff3e9d'/><stop offset='.55' stop-color='%23ff8c42'/><stop offset='1' stop-color='%23ffcf5a'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='%230c0814'/><path d='M16 4q1.6 10.4 12 12-10.4 1.6-12 12-1.6-10.4-12-12 10.4-1.6 12-12z' fill='url(%23g)'/></svg>">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // the loader never outlives a broken script
+    setTimeout(() => document.documentElement.classList.add('loaded'), 5000);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+
+  <!-- ========== chrome ========== -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-top"><span>MK / PORTFOLIO</span><span>V3 · 2026</span></div>
+    <p class="loader-num"><b>0</b><span>%</span></p>
+    <div class="loader-bar"><i></i></div>
+    <p class="loader-tip"><span>Tip</span><em>move your cursor around the hero. something up there is watching.</em></p>
+  </div>
+
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor hide" aria-hidden="true"><i></i><span></span></div>
+
+  <p class="cue" aria-hidden="true"></p>
+
+  <div class="hud clock" aria-hidden="true">
+    <svg viewBox="0 0 48 26" class="clock-dial"><path class="clock-arc" d="M4 22A20 20 0 0 1 44 22"/><path class="clock-horizon" d="M1 22.5h46"/><circle class="clock-dot" r="3.2" cx="4" cy="22"/></svg>
+    <span class="clock-time">19:42</span><span class="clock-phase">Dusk</span>
+  </div>
+
+  <div class="hud gauge" aria-hidden="true">
+    <svg viewBox="0 0 64 38" class="gauge-dial">
+      <path class="gauge-arc" d="M6 34A26 26 0 0 1 58 34"/>
+      <path class="gauge-red" d="M51.4 16.6A26 26 0 0 1 58 34"/>
+      <g class="gauge-ticks"></g>
+      <line class="gauge-needle" x1="32" y1="34" x2="32" y2="12"/>
+      <circle cx="32" cy="34" r="2.6" fill="currentColor"/>
+    </svg>
+    <span class="gauge-num">000</span><span class="gauge-unit">mph</span>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="palm" viewBox="0 0 200 300">
+      <path d="M96 300C99 232 103 172 112 112" stroke="currentColor" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <path d="M112 110C80 80 40 85 8 122 45 98 80 98 112 113Z"/>
+        <path d="M112 110C140 75 180 78 200 114 172 94 142 96 112 115Z"/>
+        <path d="M112 108C100 70 70 50 36 48 72 62 94 82 110 113Z"/>
+        <path d="M112 108C128 66 158 46 188 50 154 62 130 84 114 113Z"/>
+        <path d="M112 110C92 120 70 150 62 192 80 156 98 132 114 115Z"/>
+        <path d="M112 110C134 124 152 154 158 188 140 156 126 134 110 115Z"/>
+        <path d="M112 108C112 80 120 50 134 28 124 60 118 84 114 111Z"/>
+      </g>
+    </symbol>
+    <!-- channel splits for the screenshot hover -->
+    <filter id="only-r" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="only-gb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <!-- detection mode: a cheap edge pass for pictures -->
+    <filter id="edges" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+      <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/>
+      <feComponentTransfer><feFuncR type="linear" slope="3"/><feFuncG type="linear" slope="3"/><feFuncB type="linear" slope="3"/></feComponentTransfer>
+    </filter>
+  </svg>
+
+  <header class="nav">
+    <a class="logo mag" href="#top" aria-label="Mukesh Kumar, back to top"><span class="logo-star" aria-hidden="true">✦</span><span class="logo-text">MK</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about" data-scramble>Profile</a>
+      <a href="#work" data-scramble>Missions</a>
+      <a href="#vision" data-scramble>Vision</a>
+      <a href="#route" data-scramble>Route</a>
+      <a href="#contact" data-scramble>Contact</a>
+    </nav>
+    <p class="respect" aria-label="Respect: 0 of 5"><span class="respect-label">Respect</span><span class="respect-stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span></p>
+    <button class="tool detect-btn" type="button" aria-pressed="false" data-cursor="scan" aria-label="Vision mode (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+    <button class="tool radio-btn" type="button" aria-pressed="false" aria-label="Radio (R)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <p class="nav-status"><i></i>Open to CV research + ML work</p>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu">
+      <a href="#about">Profile</a>
+      <a href="#work">Missions</a>
+      <a href="#vision">Vision</a>
+      <a href="#route">Route</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="menu-tools">
+      <button class="btn btn-ghost" type="button" data-action="detect"><span>Vision mode</span></button>
+      <button class="btn btn-ghost" type="button" data-action="radio"><span>Radio</span></button>
+    </div>
+    <p class="menu-foot">Open to CV research + ML work</p>
+  </div>
+
+  <main id="top">
+    <!-- ========== HERO: three.js night drive, js/hero3d.js ========== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-fallback" aria-hidden="true"><div class="fb-sun"></div><div class="fb-grid"></div></div>
+      <canvas class="hero-gl" aria-hidden="true"></canvas>
+      <canvas class="hero-trail" aria-hidden="true"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-inner wrap">
+        <p class="hero-kicker"><span class="chip"><i></i>Designer</span><span class="arrow" aria-hidden="true">→</span><span class="chip"><i></i>Full-stack</span><span class="arrow" aria-hidden="true">→</span><span class="chip hot"><i></i>Computer vision</span></p>
+        <h1 class="hero-title" id="hero-title" aria-label="Mukesh Kumar">
+          <span class="line" aria-hidden="true"><span class="word">Mukesh</span></span>
+          <span class="line" aria-hidden="true"><span class="word outline">Kumar</span></span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-lede">I design and build software. <em>Now I'm teaching it to see.</em> <span>Master of Machine Learning &amp; Computer Vision at ANU, from February 2027.</span></p>
+          <div class="hero-cta">
+            <a class="btn btn-hot mag" href="#work"><span>See the missions</span></a>
+            <a class="btn btn-ghost mag" href="#contact"><span>Say hi</span></a>
+          </div>
+        </div>
+      </div>
+
+      <p class="sticker st-eye" aria-hidden="true">yes, it follows your cursor<svg viewBox="0 0 90 60"><path d="M84 6C70 30 46 44 10 50M10 50l14-12M10 50l17 5"/></svg></p>
+      <p class="sticker st-anu" aria-hidden="true">ANU<br>'27</p>
+      <p class="hero-scroll" aria-hidden="true"><span>Scroll</span><i></i></p>
+    </section>
+
+    <div class="band" aria-hidden="true">
+      <div class="band-row a"><div class="band-inner">CREATIVE DEV ✦ COMPUTER VISION ✦ FULL-STACK ✦ UI/UX ✦ DEEP LEARNING ✦ NEXT.JS ✦ TENSORFLOW ✦&nbsp;</div></div>
+      <div class="band-row b"><div class="band-inner">TEACHING PIXELS TO TALK ✦ DESIGNER WHO SHIPS ✦ NIGHT SHIFT HOURS ✦ CANBERRA BOUND ✦&nbsp;</div></div>
+    </div>
+
+    <!-- ========== 01 PROFILE ========== -->
+    <section class="about" id="about" data-chapter="01" data-name="Player profile">
+      <div class="wrap about-grid">
+        <div class="poster-stage">
+          <div class="poster" data-cursor="hi">
+            <div class="poster-bg" data-depth="6"></div>
+            <div class="poster-sun" data-depth="10"></div>
+            <svg class="poster-palm p1" data-depth="18" aria-hidden="true"><use href="#palm"/></svg>
+            <svg class="poster-palm p2" data-depth="14" aria-hidden="true"><use href="#palm"/></svg>
+            <p class="poster-word" data-depth="8" aria-hidden="true">VISION</p>
+            <div class="poster-me" data-depth="26">
+              <img src="assets/img/mukesh-cut.webp" width="1100" height="1100" alt="Mukesh Kumar in a hooded sweatshirt and round glasses, looking up" loading="lazy">
+            </div>
+            <p class="poster-script" data-depth="34" aria-hidden="true">the one who builds</p>
+            <div class="poster-foil" aria-hidden="true"></div>
+            <div class="poster-foot"><span>Player 1</span><span>Mukesh Kumar</span></div>
+          </div>
+          <p class="note note-me" aria-hidden="true">that's me<svg viewBox="0 0 80 70"><path d="M8 8C30 10 56 26 66 60M66 60l-12-8M66 60l4-14"/></svg></p>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow">01 · Player profile</p>
+          <h2 data-split>Designer. Then builder. Next: vision.</h2>
+          <p class="about-text">I started by drawing interfaces. Then I built the whole thing behind them: front end, API, database, sign-in, payments. Next I want software that can look at an image and say something true about it.</p>
+
+          <div class="stats" aria-label="Skills, self-rated">
+            <p class="stats-head"><span>Character sheet</span><span>self-rated</span></p>
+            <div class="stat" style="--v:.86"><span>Design</span><b><i></i></b></div>
+            <div class="stat" style="--v:.84"><span>Front end</span><b><i></i></b></div>
+            <div class="stat" style="--v:.74"><span>Back end</span><b><i></i></b></div>
+            <div class="stat cv" style="--v:.38"><span>Computer vision <em>levelling up</em></span><b><i></i></b></div>
+          </div>
+
+          <p class="eyebrow small">Achievements unlocked</p>
+          <ul class="achievements">
+            <li><span class="ach-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Zm5 8v4m-4 4h8m-6-4h4M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></span><div><b>3rd place</b><span>Hackathon at IIT Delhi</span></div></li>
+            <li><span class="ach-icon aqua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg></span><div><b>National Overseas Scholarship</b><span>Government of India</span></div></li>
+            <li><span class="ach-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg></span><div><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services</span></div></li>
+            <li><span class="ach-icon sun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 2.5 9 2.5 12 0v-5"/></svg></span><div><b>B.Tech IT, full scholarship</b><span>BPIT, Delhi · CGPA 8.1</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 MISSIONS ========== -->
+    <section class="work" id="work" data-chapter="02" data-name="Missions">
+      <div class="work-head wrap">
+        <div>
+          <p class="eyebrow">02 · Missions</p>
+          <h2 data-split>Selected work</h2>
+        </div>
+        <div class="work-meter" aria-hidden="true">
+          <span class="work-count"><b>01</b> / 05</span>
+          <span class="work-bar"><i></i></span>
+          <span class="work-hint">scroll →</span>
+        </div>
+      </div>
+
+      <div class="track">
+        <article class="mission" style="--c: var(--pink)" data-name="CurryAF">
+          <a class="shots" href="https://github.com/mukeshloney67/curryaf" data-cursor="open" tabindex="-1" aria-hidden="true">
+            <figure class="frame main"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/curryaf.webp" width="1440" height="900" alt=""></span></figure>
+            <figure class="frame mini a"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/curryaf-pricing.webp" width="1440" height="900" loading="lazy" alt=""></span></figure>
+            <figure class="frame mini b"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/curryaf-notes.webp" width="1440" height="900" loading="lazy" alt=""></span></figure>
+          </a>
+          <div class="mission-info">
+            <p class="mission-no">Mission 01</p>
+            <h3>CurryAF</h3>
+            <p class="status">Backend built and tested · not launched yet</p>
+            <p>Exam prep for JKSSB aspirants in Jammu &amp; Kashmir: daily question drops, full mocks, mocks built around each student's own mistakes, and a district league.</p>
+            <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Postgres</li><li>Drizzle</li><li>Better Auth</li><li>Razorpay</li></ul>
+            <div class="links"><a class="link" href="https://github.com/mukeshloney67/curryaf">CurryAF code on GitHub <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+
+        <article class="mission" style="--c: var(--aqua)" data-name="Retinopathy detection">
+          <a class="shots" href="https://github.com/mukeshloney67/diabetic_retinopathy_project_ml" data-cursor="open" tabindex="-1" aria-hidden="true">
+            <figure class="frame main"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/retinopathy.webp" width="1440" height="900" loading="lazy" alt=""></span></figure>
+          </a>
+          <div class="mission-info">
+            <p class="mission-no">Mission 02</p>
+            <h3>Retinopathy detection</h3>
+            <p class="status">Research project · not a diagnostic device</p>
+            <p>Grades retinal fundus photographs into five severity levels with transfer learning on InceptionV3, two-stage fine-tuning and class weighting. About 84% accuracy.</p>
+            <ul class="chips"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>React</li></ul>
+            <div class="links"><a class="link" href="https://github.com/mukeshloney67/diabetic_retinopathy_project_ml">Retinopathy code on GitHub <span aria-hidden="true">↗</span></a><a class="link" href="#vision">Try the retina demo <span aria-hidden="true">↓</span></a></div>
+          </div>
+        </article>
+
+        <article class="mission" style="--c: var(--orange)" data-name="Quizmify">
+          <a class="shots" href="https://github.com/mukeshloney67/next-quizmify" data-cursor="open" tabindex="-1" aria-hidden="true">
+            <figure class="frame main"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/quizmify.webp" width="1440" height="900" loading="lazy" alt=""></span></figure>
+          </a>
+          <div class="mission-info">
+            <p class="mission-no">Mission 03</p>
+            <h3>Quizmify</h3>
+            <p class="status">Complete</p>
+            <p>Type a topic and get multiple-choice or open-ended questions written by the OpenAI API, with Google sign-in, history and statistics.</p>
+            <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>NextAuth</li><li>OpenAI API</li></ul>
+            <div class="links"><a class="link" href="https://github.com/mukeshloney67/next-quizmify">Quizmify code on GitHub <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+
+        <article class="mission" style="--c: var(--sun)" data-name="Blogosphere">
+          <a class="shots" href="https://blogsphere-serverless.vercel.app" data-cursor="live" tabindex="-1" aria-hidden="true">
+            <figure class="frame main"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/blogsphere.webp" width="1440" height="900" loading="lazy" alt=""></span></figure>
+          </a>
+          <div class="mission-info">
+            <p class="mission-no">Mission 04</p>
+            <h3>Blogosphere</h3>
+            <p class="status">Live</p>
+            <p>A serverless publishing platform for writers and readers, with shared validation types published as my own npm packages.</p>
+            <ul class="chips"><li>React</li><li>Hono</li><li>Cloudflare Workers</li><li>Prisma</li><li>Zod</li></ul>
+            <div class="links"><a class="link" href="https://blogsphere-serverless.vercel.app">Open Blogosphere <span aria-hidden="true">↗</span></a><a class="link" href="https://github.com/mukeshloney67/Blogsphere-serverless">Blogosphere code on GitHub <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+
+        <article class="mission" style="--c: var(--pink)" data-name="FORM">
+          <a class="shots" href="https://github.com/mukeshloney67/form-training-app" data-cursor="open" tabindex="-1" aria-hidden="true">
+            <figure class="frame main"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/form.webp" width="1440" height="900" loading="lazy" alt=""></span></figure>
+            <figure class="frame mini a"><span class="dots"><i></i><i></i><i></i></span><span class="shot"><img src="assets/img/form-setup.webp" width="1440" height="900" loading="lazy" alt=""></span></figure>
+          </a>
+          <div class="mission-info">
+            <p class="mission-no">Mission 05</p>
+            <h3>FORM</h3>
+            <p class="status">Prototype · accounts and sync are previews</p>
+            <p>A local-first strength training app: plan a week, log each set, and get an explanation of what to aim for next. Your data stays in your browser.</p>
+            <ul class="chips"><li>Next.js</li><li>React</li><li>Local-first</li></ul>
+            <div class="links"><a class="link" href="https://github.com/mukeshloney67/form-training-app">FORM code on GitHub <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 03 VISION LAB: js/retina.js ========== -->
+    <section class="vision" id="vision" data-chapter="03" data-name="Vision lab">
+      <div class="wrap vision-grid">
+        <div class="vision-copy">
+          <p class="eyebrow">03 · Vision lab</p>
+          <h2 data-split>What the model is looking for</h2>
+          <p class="vision-intro">Pick a grade. The lesions that define it appear on a retina drawn live in your browser, and a scan boxes each one.</p>
+          <div class="grades" role="group" aria-label="Retinopathy grade">
+            <button type="button" data-g="0" aria-pressed="false"><b>0</b>None</button>
+            <button type="button" data-g="1" aria-pressed="false"><b>1</b>Mild</button>
+            <button type="button" data-g="2" aria-pressed="true"><b>2</b>Moderate</button>
+            <button type="button" data-g="3" aria-pressed="false"><b>3</b>Severe</button>
+            <button type="button" data-g="4" aria-pressed="false"><b>4</b>Proliferative</button>
+          </div>
+          <p class="grade-text" aria-live="polite"></p>
+
+          <div class="conf" aria-label="Illustrative confidence per grade">
+            <p class="conf-head"><span>Confidence</span><span>illustrative</span></p>
+            <div class="conf-row"><span>0</span><b><i></i></b><em>0%</em></div>
+            <div class="conf-row"><span>1</span><b><i></i></b><em>0%</em></div>
+            <div class="conf-row"><span>2</span><b><i></i></b><em>0%</em></div>
+            <div class="conf-row"><span>3</span><b><i></i></b><em>0%</em></div>
+            <div class="conf-row"><span>4</span><b><i></i></b><em>0%</em></div>
+          </div>
+
+          <label class="switch"><input type="checkbox" class="heat-toggle"><span class="switch-ui" aria-hidden="true"></span><span>Show attention <em>illustrative, not real model attention</em></span></label>
+          <p class="fine">A procedural illustration, not patient data and not model output.</p>
+        </div>
+
+        <div class="eye-stage">
+          <div class="eye-wrap">
+            <div class="eye-ring" aria-hidden="true"></div>
+            <div class="eye-ring two" aria-hidden="true"></div>
+            <canvas class="retina" role="img" aria-label="Illustrated retina showing the lesions of grade 2, moderate"></canvas>
+            <p class="retina-tag" aria-hidden="true">scan · fundus · 512 × 512</p>
+          </div>
+          <p class="note note-grade" aria-hidden="true">try grade 4<svg viewBox="0 0 80 50"><path d="M74 30C56 14 30 12 8 22M8 22l13-9M8 22l14 5"/></svg></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 ROUTE ========== -->
+    <section class="route" id="route" data-chapter="04" data-name="Map">
+      <div class="wrap">
+        <div class="route-head">
+          <p class="eyebrow">04 · Map</p>
+          <h2 data-split>The route so far</h2>
+        </div>
+        <ol class="steps">
+          <li class="route-line" aria-hidden="true"><i></i><b class="blip"></b></li>
+          <li class="step"><span class="pin" aria-hidden="true"></span><div class="step-card"><p class="step-tag">Start</p><h3>B.Tech, Information Technology</h3><p>Bhagwan Parshuram Institute of Technology, Delhi, on a full scholarship. CGPA 8.1.</p></div></li>
+          <li class="step"><span class="pin" aria-hidden="true"></span><div class="step-card"><p class="step-tag">Skill tree</p><h3>UI/UX design, then full-stack</h3><p>From wireframes and prototypes to React, Node.js and PostgreSQL in production-shaped apps.</p></div></li>
+          <li class="step"><span class="pin" aria-hidden="true"></span><div class="step-card"><p class="step-tag">Side job</p><h3>Software Developer Intern, Daapen</h3><p>Shipped an edtech MVP with WCAG-accessible interfaces.</p></div></li>
+          <li class="step"><span class="pin" aria-hidden="true"></span><div class="step-card"><p class="step-tag">Loot</p><h3>Recognition along the way</h3><p>3rd place at an IIT Delhi hackathon. National Overseas Scholarship, Government of India. AWS Certified Cloud Practitioner.</p></div></li>
+          <li class="step goal"><span class="pin" aria-hidden="true"></span><div class="step-card"><p class="step-tag">Waypoint · Feb 2027</p><h3>Australian National University</h3><p>Master of Machine Learning &amp; Computer Vision: statistical ML, computer vision and deep learning for vision.</p></div></li>
+        </ol>
+
+        <div class="flight">
+          <div class="flight-copy">
+            <p class="step-tag">The flight</p>
+            <h3>Delhi → Canberra</h3>
+            <p>About 10,350 km along the great circle, from the first build to the next lab.</p>
+            <p class="flight-count">ANU in ~ weeks</p>
+          </div>
+          <svg class="flight-map" viewBox="0 0 680 590" role="img" aria-label="Map with a flight path from Delhi, India, to Canberra, Australia">
+            <defs>
+              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(255,244,234,.12)"/></pattern>
+              <linearGradient id="arc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2de2d0"/><stop offset=".6" stop-color="#ff3e9d"/><stop offset="1" stop-color="#ffcf5a"/></linearGradient>
+            </defs>
+            <rect width="680" height="590" fill="url(#dots)"/>
+            <g class="land"></g>
+            <path class="arc-track"/>
+            <path class="arc-line"/>
+            <g class="city delhi"><circle r="6"/><circle class="halo" r="6"/><text>Delhi</text></g>
+            <g class="city canberra"><circle r="6"/><circle class="halo" r="6"/><text>Canberra</text></g>
+            <g class="plane"><path d="M0-11 2.2-3.5 11 1.5V4L2.2 1.2 1.6 7.2 4.6 9.6V11.4L0 10 -4.6 11.4V9.6L-1.6 7.2-2.2 1.2-11 4V1.5L-2.2-3.5Z"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 05 LOADOUT ========== -->
+    <section class="loadout" id="loadout" data-chapter="05" data-name="Loadout">
+      <div class="wrap loadout-grid">
+        <div class="loadout-copy">
+          <p class="eyebrow">05 · Loadout</p>
+          <h2 data-split>The tools I carry</h2>
+          <div class="kit">
+            <p class="kit-label"><i class="pink"></i>Building with</p>
+            <p>TypeScript, JavaScript, React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Prisma, Drizzle, Hono, Zod, C++, AWS, Figma</p>
+            <p class="kit-label"><i class="aqua"></i>Learning</p>
+            <p>Python, NumPy, pandas, TensorFlow, Keras, scikit-learn, linear algebra, probability. PyTorch next.</p>
+          </div>
+          <p class="used" aria-live="polite"><span class="used-hint">Pick a tool on the sphere to see where I used it.</span></p>
+        </div>
+        <div class="sphere-stage">
+          <div class="sphere" role="group" aria-label="Tools. Pick one to see which projects used it." data-cursor="spin"></div>
+          <p class="note note-drag" aria-hidden="true">drag me<svg viewBox="0 0 70 50"><path d="M6 8C26 6 48 16 60 40M60 40l-2-13M60 40l-12-5"/></svg></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 06 SIDE QUESTS ========== -->
+    <section class="archive" id="archive" data-chapter="06" data-name="Side quests">
+      <div class="wrap">
+        <p class="eyebrow">06 · Side quests</p>
+        <h2 data-split>More from the archive</h2>
+        <ul class="rows">
+          <li><a href="https://github.com/mukeshloney67/gemini-mini" data-img="assets/img/gemini.webp"><b>Gemini mini</b><span>A chat interface on the Google Generative AI SDK</span><em>React · Vite</em></a></li>
+          <li><a href="https://github.com/mukeshloney67/chat-app" data-img="assets/img/chat.webp"><b>ChatApp</b><span>Real-time messaging with accounts</span><em>Socket.IO · Express · MongoDB</em></a></li>
+          <li><a href="https://github.com/mukeshloney67/visa-app-client" data-img="assets/img/visa.webp"><b>Merkabah visa</b><span>Dubai visa applications and tracking</span><em>React · Node.js</em></a></li>
+          <li><a href="https://cara-ecommerce-apps.netlify.app" data-img="assets/img/cara.webp"><b>Cara</b><span>A responsive e-commerce front end</span><em>HTML · CSS · JavaScript</em></a></li>
+          <li><a href="https://github.com/mukeshloney67/modern-design-highly-interactive-portfolio" data-img="assets/img/studio.webp"><b>Studio portfolio</b><span>An earlier dark, product-style portfolio</span><em>JavaScript</em></a></li>
+          <li><a href="https://github.com/mukeshloney67/Diabetic-Retinopathy-Detection-CNN"><b>Retinopathy, first pass</b><span>A web app serving a DenseNet classifier</span><em>Flask · Keras</em></a></li>
+          <li><a href="https://github.com/mukeshloney67/Mukesh-Portfolio"><b>The first portfolio</b><span>With an SMTP contact form</span><em>PHP · JavaScript</em></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 07 CONTACT: sunrise, js/star3d.js ========== -->
+    <section class="contact" id="contact" data-chapter="07" data-name="Contact">
+      <div class="dawn" aria-hidden="true"><div class="dawn-sun"></div><div class="dawn-grid"></div></div>
+      <canvas class="star-gl" aria-hidden="true" data-cursor="drag"></canvas>
+      <div class="wrap contact-inner">
+        <p class="eyebrow">07 · Contact</p>
+        <h2 class="reach" aria-label="Let's talk"><span class="r1" aria-hidden="true">Let's</span><span class="r2" aria-hidden="true">talk</span></h2>
+        <p class="contact-text">Computer vision research, agentic AI, and remote ML or data engineering work. Inbox is open.</p>
+        <div class="actions">
+          <a class="btn btn-hot mag" href="mailto:mkloneyrr67@gmail.com"><span>Email me</span></a>
+          <button class="btn btn-ghost mag copy" type="button" data-copy="mkloneyrr67@gmail.com"><span>Copy address</span></button>
+          <a class="btn btn-ghost mag" href="https://www.linkedin.com/in/mukeshloney67/"><span>Open LinkedIn</span></a>
+          <a class="btn btn-ghost mag" href="https://github.com/mukeshloney67"><span>Open GitHub</span></a>
+        </div>
+      </div>
+      <footer class="foot wrap">
+        <p>© 2026 Mukesh Kumar</p>
+        <p class="countdown">Next stop: Canberra</p>
+        <a class="link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </footer>
+      <div class="foot-band" aria-hidden="true"><div class="band-inner">MUKESH KUMAR ✦ MUKESH KUMAR ✦ MUKESH KUMAR ✦&nbsp;</div></div>
+    </section>
+  </main>
+
+  <!-- ========== overlays (outside main so filters never trap them) ========== -->
+  <img class="peek" alt="" aria-hidden="true">
+  <div class="eye-tag" aria-hidden="true"><b data-score="0.98">human</b></div>
+  <div class="title-card" aria-hidden="true"><p><span class="tc-no">Mission 01</span><span class="tc-name">CurryAF</span></p></div>
+
+  <div class="det" aria-hidden="true">
+    <div class="det-frame"></div>
+    <p class="det-hud"><b>Vision mode</b> press V or Esc to exit</p>
+    <div class="det-box"><span class="det-label"></span></div>
+  </div>
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+
+  <div class="toast" role="status" aria-live="polite"><p class="toast-big">Mission passed!</p><p class="toast-small">email copied · respect +</p></div>
+  <div class="mini-toast" aria-hidden="true"><b>✦</b><span></span></div>
+
+  <dialog class="keys" aria-labelledby="keys-title">
+    <h2 id="keys-title">Shortcuts</h2>
+    <dl>
+      <div><dt><kbd>V</kbd></dt><dd>Vision mode: the cursor becomes a detector</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Radio on or off</dd></div>
+      <div><dt><kbd>G</kbd></dt><dd>Next retina grade</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This sheet</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Close whatever is open</dd></div>
+    </dl>
+    <form method="dialog"><button class="btn btn-hot" type="submit"><span>Got it</span></button></form>
+  </dialog>
+
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
